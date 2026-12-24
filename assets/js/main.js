@@ -96,22 +96,25 @@ function cerrarModal() {
   document.body.style.overflow = ''; // Restauramos el scroll
 }
 
-// Cerrar al hacer click en el botón X
-btnCerrarModal.addEventListener('click', cerrarModal);
+// La página de inicio no tiene modal: ahí no hay nada que cerrar.
+if (modalOverlay) {
+  // Cerrar al hacer click en el botón X
+  btnCerrarModal.addEventListener('click', cerrarModal);
 
-// Cerrar al hacer click en el fondo oscuro (overlay)
-// pero NO si el click fue dentro del modal en sí
-modalOverlay.addEventListener('click', (evento) => {
-  // evento.target es el elemento clickeado
-  // Si el elemento clickeado ES el overlay (fondo), cerramos
-  if (evento.target === modalOverlay) {
-    cerrarModal();
-  }
-});
+  // Cerrar al hacer click en el fondo oscuro (overlay)
+  // pero NO si el click fue dentro del modal en sí
+  modalOverlay.addEventListener('click', (evento) => {
+    // evento.target es el elemento clickeado
+    // Si el elemento clickeado ES el overlay (fondo), cerramos
+    if (evento.target === modalOverlay) {
+      cerrarModal();
+    }
+  });
 
-// Cerrar con la tecla Escape (accesibilidad)
-document.addEventListener('keydown', (evento) => {
-  if (evento.key === 'Escape') {
-    cerrarModal();
-  }
-});
+  // Cerrar con la tecla Escape (accesibilidad)
+  document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape') {
+      cerrarModal();
+    }
+  });
+}
